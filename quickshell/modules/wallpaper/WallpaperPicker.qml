@@ -1,10 +1,11 @@
-
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Io
 import QtQuick
 import Qt.labs.folderlistmodel
+import qs.config
+
 
 Scope {
     id: root
@@ -16,10 +17,10 @@ Scope {
     readonly property string setScript: home + "/.config/hypr/scripts/set-wallpaper.sh"
     readonly property string thumbScript: home + "/.config/quickshell/scripts/wall-thumbs.sh"
 
-// ───────────────────── wait fix 
+
     readonly property color cardBg:     Colors.md3.surface
     readonly property color cardBorder: Colors.md3.primary
-    readonly property color labelColor: "#e6e6e6"
+
 
     readonly property var focusedScreen: {
         const name = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""
@@ -117,12 +118,12 @@ Scope {
                 orientation: ListView.Horizontal
                 model: wallModel
 
-                property real iw: 720          // chiều rộng card chính
-                property real ih: 406          // chiều cao card chính (~16:9)
+                property real iw: 720         
+                property real ih: 406      
                 property real skew: -0.35
-                property real bw: 3            // viền
-                property real slotW: 360       // bước cuộn cố định
-                property real sideBase: 0.56   // scale của card kế bên
+                property real bw: 3          
+                property real slotW: 360       
+                property real sideBase: 0.56  
                 readonly property real imgW: iw + ih * Math.abs(skew) + 12
 
                 spacing: 0
@@ -209,15 +210,7 @@ Scope {
                 }
             }
 
-            // Text {
-            //     anchors.centerIn: parent
-            //     visible: wallModel.count === 0
-            //     text: "Không có wallpaper trong ~/Pictures/wallpapers"
-            //     color: root.labelColor
-            //     font.pixelSize: 20
-            //     style: Text.Outline
-            //     styleColor: "#000000"
-            // }
+
         }
     }
 }

@@ -44,4 +44,5 @@ awww img "$IMG" --transition-type "$TRANSITION"
 mkdir -p "$CACHE"
 printf '%s' "$IMG" >"$STATE"
 matugen image "$IMG" --source-color-index 0
+notify-send "Theme Updated!"
 exit 0

@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
+
 Singleton {
 	property alias md3: jsonAdapter.md3
 	property alias base16: jsonAdapter.base16

@@ -23,9 +23,12 @@ local Warp = "$HOME/.config/hypr/scripts/warp-toggle"
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
+hl.bind(mainMod .. " + R", hl.dsp.global("quickshell:app_launcher"))
+hl.bind(mainMod .. " + V", hl.dsp.global("quickshell:clipboard_history"))
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(logout))
 hl.bind(mainMod .. " + W", hl.dsp.global("quickshell:wallpaper"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -33,14 +36,14 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(note))
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(Warp))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lockScreen))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(clipboard))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(clipboard))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(screenShot))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(reload))
+--hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(reload))
 --hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(wallpaperRandom))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(wallpaperSwitcher))
 -- Move focus with mainMod + arrow keys

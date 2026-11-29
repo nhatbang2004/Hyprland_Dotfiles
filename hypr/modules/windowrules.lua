@@ -47,6 +47,7 @@ hl.window_rule({
 	move = "20 monitor_h-120",
 	float = true,
 })
+
 --hl.window_rule({ match = { class = "^(kitty)$" }, opacity = "0.95 0.80" })
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- "Smart gaps" / "No gaps when only"
