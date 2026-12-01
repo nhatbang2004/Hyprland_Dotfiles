@@ -32,6 +32,8 @@ Singleton {
     readonly property var lyricTimeline: player?.positionSupported ? timeLyrics(lines, duration) : []
     property real lyricPosition: -1
     readonly property var levels: spectrum.levels
+    // Bar widget style, toggled with a right click. Shared by every screen.
+    property bool cavaMode: false
     property int serial: 0
     property string lastQuery: ""
     property bool readerReady: false

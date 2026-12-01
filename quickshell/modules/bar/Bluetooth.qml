@@ -7,6 +7,7 @@ Item {
     id: root
 
     property bool lit: false
+    property var popouts: null
     readonly property bool hovered: hover.hovered
 
     readonly property BluetoothAdapter adapter: Bluetooth.defaultAdapter
@@ -27,5 +28,13 @@ Item {
             : "bluetooth"
         color: (root.lit || root.hovered) ? Config.accentColor : Config.textColor
         Behavior on color { ColorAnimation { duration: Config.animDuration } }
+    }
+
+    // Opens the panel only; it never changes the adapter's power state.
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton
+        cursorShape: Qt.PointingHandCursor
+        onClicked: if (root.popouts) root.popouts.toggle("bluetooth", root)
     }
 }

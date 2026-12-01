@@ -65,6 +65,7 @@ Singleton {
     readonly property bool barShowMedia: true
     readonly property int mediaWidgetWidth: 236
     readonly property int mediaWidgetCompactWidth: 118
+    readonly property int mediaCavaWidth: 64
     readonly property int mediaPanelWidth: 540
 
     // Bar extras

@@ -7,22 +7,27 @@ import qs.components
 import qs.services
 
 // Compact "Music" surface: artwork, live spectrum, scrolling metadata and
-// inline transport. Clicking opens the Now Playing popout.
+// inline transport. Left click opens the Now Playing popout; right click
+// switches between the full widget and a cava-only visualizer.
 Rectangle {
     id: root
 
     property Item popouts: null
     property bool lit: false
     readonly property bool hovered: hover.hovered
+    readonly property bool cavaMode: Media.cavaMode
     readonly property bool hasPlayer: !!Media.player
-    readonly property bool transportVisible: hasPlayer && width >= 170
+    readonly property bool transportVisible: hasPlayer && !cavaMode && width >= 170
     readonly property bool levelsVisible: hasPlayer && width >= 148
 
     visible: Config.barShowMedia && Media.isSpotify
-    implicitWidth: hasPlayer ? Config.mediaWidgetWidth : Config.mediaWidgetCompactWidth
+    implicitWidth: cavaMode ? Config.mediaCavaWidth
+        : (hasPlayer ? Config.mediaWidgetWidth : Config.mediaWidgetCompactWidth)
     implicitHeight: Config.barIslandHeight
     radius: height / 2
-    color: (lit || hovered) ? Config.surface1Color : Config.surface0Color
+    // The collapsed cava floats on the bar with no pill behind it.
+    color: root.cavaMode ? "transparent"
+        : (lit || hovered) ? Config.surface1Color : Config.surface0Color
 
     Behavior on color { ColorAnimation { duration: Config.animDuration } }
     Behavior on implicitWidth { NumberAnimation { duration: Config.animDurationShort; easing.type: Easing.OutCubic } }
@@ -34,6 +39,7 @@ Rectangle {
 
     ClippingRectangle {
         id: cover
+        visible: !root.cavaMode
         x: 8
         anchors.verticalCenter: parent.verticalCenter
         width: 22
@@ -62,22 +68,23 @@ Rectangle {
 
     Row {
         id: meter
-        x: cover.x + cover.width + 7
+        x: root.cavaMode ? (root.width - width) / 2 : cover.x + cover.width + 7
         anchors.verticalCenter: parent.verticalCenter
         height: 16
         spacing: 1.4
-        visible: root.levelsVisible
+        visible: root.cavaMode || root.levelsVisible
 
         Repeater {
             model: 8
 
             Rectangle {
                 required property int index
+                readonly property real level: Media.levels[index] || 0
                 y: (meter.height - height) / 2
                 width: 1.65
                 radius: width / 2
                 antialiasing: true
-                height: 2 + 10 * (Media.levels[index] || 0)
+                height: 2 + 10 * level
                 color: Config.accentColor
                 opacity: Media.playing ? 0.85 : 0.35
 
@@ -94,7 +101,7 @@ Rectangle {
         x: root.levelsVisible ? meter.x + meter.width + 9 : cover.x + cover.width + 8
         width: Math.max(0, (root.transportVisible ? transport.x - 7 : root.width - 7) - x)
         height: parent.height
-        visible: width >= 30
+        visible: !root.cavaMode && width >= 30
         fontSize: 12
         textColor: Config.textColor
         fallback: "Music"
@@ -108,7 +115,12 @@ Rectangle {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: {
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton) {
+                Media.cavaMode = !Media.cavaMode;
+                return;
+            }
             if (!root.popouts)
                 return;
             if (root.popouts.current === "media") {
@@ -151,8 +163,15 @@ Rectangle {
             MouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
-                enabled: button.actionable
-                onClicked: button.triggered()
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onClicked: mouse => {
+                    if (mouse.button === Qt.RightButton) {
+                        Media.cavaMode = !Media.cavaMode;
+                        return;
+                    }
+                    if (button.actionable)
+                        button.triggered();
+                }
             }
         }
 

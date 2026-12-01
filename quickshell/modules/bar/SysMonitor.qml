@@ -115,6 +115,6 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: if (root.popouts) root.popouts.show("sysmonitor", root)
+        onClicked: if (root.popouts) root.popouts.toggle("sysmonitor", root)
     }
 }

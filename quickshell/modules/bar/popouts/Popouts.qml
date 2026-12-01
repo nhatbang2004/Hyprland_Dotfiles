@@ -38,6 +38,21 @@ Item {
         instant = false;
     }
 
+    // Bar icons open their page with a left click. Clicking the same icon again
+    // closes it, clicking another one switches pages. The panel is pinned so a
+    // click outside closes it through the bar's focus grab.
+    function toggle(name, item) {
+        if (current === name) {
+            close();
+            return;
+        }
+        // Keep the panel open so show() animates the glide and morph between
+        // pages instead of jumping to the new item.
+        pinned = false;
+        show(name, item);
+        pinned = true;
+    }
+
     function leave() {
         if (open && !pinned && !busy && !closeTimer.running)
             closeTimer.start();

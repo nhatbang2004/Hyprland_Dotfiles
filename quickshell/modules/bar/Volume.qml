@@ -11,6 +11,7 @@ Item {
     readonly property bool muted: sink?.audio?.muted ?? false
     readonly property bool hovered: hover.hovered
     property bool lit: false
+    property var popouts: null
 
     anchors.verticalCenter: parent.verticalCenter
     implicitWidth: icon.implicitWidth
@@ -38,7 +39,14 @@ Item {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: if (root.sink) root.sink.audio.muted = !root.muted
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton) {
+                if (root.sink) root.sink.audio.muted = !root.muted;
+                return;
+            }
+            if (root.popouts) root.popouts.toggle("volume", root);
+        }
         onWheel: wheel => {
             if (!root.sink) return;
             const step = wheel.angleDelta.y > 0 ? 0.05 : -0.05;

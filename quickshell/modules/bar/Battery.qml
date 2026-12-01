@@ -14,6 +14,7 @@ Row {
     readonly property bool low: hasBattery && !charging && pct <= 15
     readonly property bool hovered: hover.hovered
     property bool lit: false
+    property var popouts: null
 
     anchors.verticalCenter: parent.verticalCenter
     spacing: 7
@@ -41,5 +42,12 @@ Row {
         text: root.icon
         color: root.low ? Config.errorColor : (root.lit || root.hovered) ? Config.accentColor : Config.textColor
         Behavior on color { ColorAnimation { duration: Config.animDuration } }
+    }
+
+    // TapHandler instead of MouseArea: the root is a Row, so an overlay child
+    // would be laid out as another row item.
+    TapHandler {
+        acceptedButtons: Qt.LeftButton
+        onTapped: if (root.popouts) root.popouts.toggle("battery", root)
     }
 }

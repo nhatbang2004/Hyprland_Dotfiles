@@ -84,11 +84,8 @@ Item {
                 NotificationService.toggleDnd();
             else if (mouse.button === Qt.MiddleButton)
                 NotificationService.clearAll();
-            else if (popouts) {
-                popouts.pinned = false;
-                popouts.show("notifications", root);
-                popouts.pinned = true;
-            }
+            else if (popouts)
+                popouts.toggle("notifications", root);
         }
     }
 

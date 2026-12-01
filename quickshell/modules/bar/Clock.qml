@@ -8,6 +8,7 @@ Rectangle {
     id: root
 
     property bool lit: false
+    property var popouts: null
 
     anchors.verticalCenter: parent.verticalCenter
     implicitWidth: row.implicitWidth + 28
@@ -52,5 +53,12 @@ Rectangle {
             color: (root.lit || hover.hovered) ? Config.accentColor : Config.textColor
             Behavior on color { ColorAnimation { duration: Config.animDuration } }
         }
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton
+        cursorShape: Qt.PointingHandCursor
+        onClicked: if (root.popouts) root.popouts.toggle("calendar", root)
     }
 }
