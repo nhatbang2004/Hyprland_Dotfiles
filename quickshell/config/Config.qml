@@ -61,6 +61,12 @@ Singleton {
     readonly property int barButtonHeight: barIslandHeight - Math.round(padding * 2 / 3)
     readonly property bool barShowNotifications: true
 
+    // Media
+    readonly property bool barShowMedia: true
+    readonly property int mediaWidgetWidth: 236
+    readonly property int mediaWidgetCompactWidth: 118
+    readonly property int mediaPanelWidth: 540
+
     // Bar extras
     readonly property int barIconSize: 14
     readonly property int workspaceCount: 5

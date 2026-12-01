@@ -23,7 +23,7 @@ Rectangle {
 
     readonly property var info: ({
         "cpuUsage": { icon: "\uf2db", warning: 60, danger: 80, max: 100 },
-        "cpuTemp": { icon: "\uf2c9", warning: 70, danger: 85, max: 100 },
+        "cpuTemp": { icon: "", warning: 70, danger: 85, max: 100 },
         "ramUsage": { icon: "󰍛", warning: 75, danger: 90, max: 100 },
         "gpuTemp": { icon: "\uf1b2", warning: 65, danger: 80, max: 100 },
         "diskUsage": { icon: "\uf0a0", warning: 80, danger: 90, max: 100 },

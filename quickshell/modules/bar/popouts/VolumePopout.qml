@@ -302,7 +302,7 @@ Item {
 
                 Text {
                     text: "\uf028"
-                    color: Theme.subtext
+                    color: Theme.accent
                     font.family: Theme.font
                     font.pixelSize: 16
                 }

@@ -24,7 +24,7 @@ Item {
     property real center: 0
     property real drawnCenter: center
     property var sysMonitor: null
-    readonly property Item page: ({ network: networkPage, bluetooth: bluetoothPage, volume: volumePage, battery: batteryPage, calendar: calendarPage, notifications: notificationsPage, sysmonitor: sysmonitorPage, power: powerPage })[shownName] ?? null
+    readonly property Item page: ({ network: networkPage, bluetooth: bluetoothPage, volume: volumePage, battery: batteryPage, calendar: calendarPage, notifications: notificationsPage, sysmonitor: sysmonitorPage, media: mediaPage, power: powerPage })[shownName] ?? null
 
     function show(name, item) {
         closeTimer.stop();
@@ -183,6 +183,7 @@ Item {
                 Page { id: calendarPage; name: "calendar"; CalendarPopout { popouts: root; here: parent.here } }
                 Page { id: notificationsPage; name: "notifications"; NotificationPopout { popouts: root; here: parent.here } }
                 Page { id: sysmonitorPage; name: "sysmonitor"; SysMonitorPopout { popouts: root; host: root.sysMonitor; here: parent.here } }
+                Page { id: mediaPage; name: "media"; MediaPopout { popouts: root; here: parent.here } }
                 Page { id: powerPage; name: "power"; PowerPopout { popouts: root; here: parent.here } }
             }
         }

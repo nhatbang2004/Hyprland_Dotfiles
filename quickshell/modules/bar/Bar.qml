@@ -225,6 +225,13 @@ PanelWindow {
                     popouts: root.popoutPanel
                     lit: popouts.current === "sysmonitor"
                 }
+
+                MediaWidget {
+                    id: media
+                    Layout.alignment: Qt.AlignVCenter
+                    popouts: root.popoutPanel
+                    lit: popouts.current === "media"
+                }
             }
             // Centre: the clock is its own pill, lit while the calendar is open
             Clock {
