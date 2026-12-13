@@ -124,9 +124,12 @@ Singleton {
 
         if (detailWanted) {
             let sum = 0, n = 0;
-            for (const m of cpuInfoFile.text().matchAll(/^cpu MHz\s*:\s*([\d.]+)/gm)) {
-                sum += parseFloat(m[1]);
-                n++;
+            for (const line of cpuInfoFile.text().split("\n")) {
+                const m = line.match(/^cpu MHz\s*:\s*([\d.]+)/);
+                if (m) {
+                    sum += parseFloat(m[1]);
+                    n++;
+                }
             }
             if (n > 0)
                 cpuMhz = sum / n;
